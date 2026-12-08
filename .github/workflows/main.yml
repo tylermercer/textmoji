@@ -53,17 +53,35 @@ jobs:
           echo "branch=${branch}" >> $GITHUB_OUTPUT
           echo "branch_trunc=${branch_trunc}" >> $GITHUB_OUTPUT
 
+      - name: Cache pnpm store
+        uses: actions/cache@v3
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 10
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Build site
         id: build_site
         env:
           PUBLIC_COMMIT_HASH: ${{ steps.extract_vars.outputs.sha_short }}
-        run: |
-          npm ci
-          npm run build
+        run: pnpm build
 
       - name: Deploy to Cloudflare Pages
         id: deploy
-        run: npx wrangler pages deploy --branch=${{ steps.extract_vars.outputs.branch }}
+        run: pnpm exec wrangler pages deploy --branch=${{ steps.extract_vars.outputs.branch }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
