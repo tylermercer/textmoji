@@ -1,0 +1,33 @@
+---
+import Layout from '@layouts/Base.astro';
+---
+
+<Layout>
+	<main class="u-guttered l-column l-space-m not-found">
+		<p class="code">404</p>
+		<h1>Page not found</h1>
+		<p class="message">The page you're looking for doesn't exist, or it has moved.</p>
+		<div>
+			<a href="/" role="button">Go to the Textmoji Generator</a>
+		</div>
+	</main>
+</Layout>
+
+<style lang="scss">
+	.not-found {
+		padding-block: var(--space-3xl);
+		max-inline-size: 42rem;
+	}
+
+	.code {
+		font-size: var(--step--1);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		color: var(--primary-11);
+	}
+
+	.message {
+		font-size: var(--step-1);
+		color: var(--gray-11);
+	}
+</style>

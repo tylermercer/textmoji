@@ -1,11 +1,11 @@
-name: Build and Deploy to Cloudflare Pages
+name: Build and Deploy to Cloudflare Workers
 
 # Expects these secrets to be configured in your GitHub repo:
 # - CLOUDFLARE_API_TOKEN
 # - CLOUDFLARE_ACCOUNT_ID
 # - GH_PAT (for private repos)
 # and these variables:
-# - CLOUDFLARE_PROJECT_NAME
+# - CLOUDFLARE_WORKERS_SUBDOMAIN (the <subdomain> in https://textmoji.<subdomain>.workers.dev)
 
 on:
   # schedule: # Run at 15:00 UTC every day
@@ -45,13 +45,12 @@ jobs:
 
       - name: Extract variables
         id: extract_vars
-        run: | # branch_trunc is the branch truncated to 28 chars, which is the CF deploy preview subdomain length
+        run: | # slugified_branch is the branch as a valid Workers preview alias (lowercase, dashes, up to 28 chars)
           echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
           echo "datetime=$(date +'%Y-%m-%d %H:%M:%S')" >> $GITHUB_OUTPUT
           branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}
-          branch_trunc=${branch:0:28}
           echo "branch=${branch}" >> $GITHUB_OUTPUT
-          echo "branch_trunc=${branch_trunc}" >> $GITHUB_OUTPUT
+          echo "slugified_branch=$(echo "$branch" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g' | cut -c1-28 | sed -E 's/^-+|-+$//g')" >> $GITHUB_OUTPUT
 
       - name: Cache pnpm store
         uses: actions/cache@v3
@@ -79,24 +78,32 @@ jobs:
           PUBLIC_COMMIT_HASH: ${{ steps.extract_vars.outputs.sha_short }}
         run: pnpm build
 
-      - name: Deploy to Cloudflare Pages
-        id: deploy
-        run: pnpm exec wrangler pages deploy --branch=${{ steps.extract_vars.outputs.branch }}
+      - name: Deploy to Cloudflare Workers (main)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: pnpm exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Deploy to Cloudflare Workers (pull request)
+        id: deploy_preview
+        if: github.event_name == 'pull_request'
+        run: pnpm exec wrangler versions upload --preview-alias=${{ steps.extract_vars.outputs.slugified_branch }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Add preview URL to pull request
-        if: github.event_name == 'pull_request'
+        if: steps.deploy_preview.outcome == 'success'
         uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b
         with:
           comment_tag: deploy_preview
           mode: recreate
           message: |
-            ## Deployed to Cloudflare Pages! :rocket:
+            ## Deployed to Cloudflare Workers! :rocket:
 
             | Name                    | Result |
             | ----------------------- | - |
-            | **Preview URL**:        | https://${{ steps.extract_vars.outputs.branch_trunc }}.textmoji.pages.dev |
+            | **Preview URL**:        | https://${{ steps.extract_vars.outputs.slugified_branch }}-textmoji.${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}.workers.dev |
             | **Last commit:**        | `${{ steps.extract_vars.outputs.sha_short }}` |
             | **Deployed at**:        | `${{ steps.extract_vars.outputs.datetime }}` |

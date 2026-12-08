@@ -27,6 +27,6 @@
     "utopia-core-scss": "^1.2.1"
   },
   "devDependencies": {
-    "wrangler": "^3.92.0"
+    "wrangler": "^4.171.1"
   }
 }

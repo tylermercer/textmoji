@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "textmoji",
+  "assets": {
+    "directory": "./dist",
+    // Requests for missing pages get the built 404 page (src/pages/404.astro).
+    "not_found_handling": "404-page"
+  },
+  "compatibility_date": "2024-12-04",
+  // Pull requests get their own preview URLs: see the deploy workflow.
+  "preview_urls": true
+}
