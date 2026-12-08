@@ -6,7 +6,10 @@
     // Requests for missing pages get the built 404 page (src/pages/404.astro).
     "not_found_handling": "404-page"
   },
-  "compatibility_date": "2024-12-04",
+  "compatibility_date": "2026-08-20",
+  "observability": {
+    "enabled": true
+  },
   // Pull requests get their own preview URLs: see the deploy workflow.
   "preview_urls": true
 }
