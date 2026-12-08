@@ -28,3 +28,5 @@ pnpm-debug.log*
 
 # Generated font metadata (local copy)
 src/data/google-fonts-v2.json
+# wrangler local dev folder
+.wrangler/

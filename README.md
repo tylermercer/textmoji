@@ -12,26 +12,28 @@ An opinionated starter for Astro on Cloudflare, based on the setup I use for [In
 Install dependencies:
 
 ```bash
-npm install
+pnpm install
 ```
 
-Update the project's `name` in `wrangler.toml`. Commit this change, but don't push yet:
+Update the project's `name` in `wrangler.jsonc`. Commit this change, but don't push yet:
 
-```toml
-name = "astroflare" # change this to what you want your Cloudflare project's name to be
+```jsonc
+"name": "astroflare", // change this to what you want your Worker's name to be
 ```
 
-Build the site and deploy to Cloudflare. Wrangler will prompt you to create the Pages project as part of this step:
+Build the site and deploy it to Cloudflare Workers. This creates the Worker:
 
 ```bash
-npm run build
-npx wrangler pages deploy
+pnpm build
+pnpm exec wrangler deploy
 ```
+
+The URL it prints is `https://<worker>.<subdomain>.workers.dev`. Set `<subdomain>` as the repository variable `CLOUDFLARE_WORKERS_SUBDOMAIN` (Settings > Secrets and Variables > Actions > Variables), which pull request comments use for preview links.
 
 Configure the following secrets in your repository (Settings > Secrets and Variables > Actions > New Repository Secret):
 
 - `CLOUDFLARE_ACCOUNT_ID` - Your Cloudflare account ID. You can get this from the Cloudflare URL after logging in (which will be of the form `dash.cloudflare.com/[account-id]`)
-- `CLOUDFLARE_API_TOKEN` - A Cloudflare API token with the ability to modify your Pages project
+- `CLOUDFLARE_API_TOKEN` - A Cloudflare API token with **Account > Workers Scripts: Edit** permission
 - `GH_PAT` - A [GitHub Personal Access Token](https://github.com/settings/tokens?type=beta) with read-only access to your repo's contents (only necessary for private repos).
 
 Push your repository to Github! You should see a pipeline run appear in the Actions tab of your repository. Once this completes successfully, your project is ready for development.
