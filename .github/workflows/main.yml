@@ -29,6 +29,9 @@ jobs:
       - name: Checkout repository
         id: checkout_repo
         uses: actions/checkout@v4
+        with:
+          # Clone the lib submodule. You can remove this if you bring its files into your repo.
+          submodules: recursive
 
       - name: Cache assets
         uses: actions/cache@v3
