@@ -69,8 +69,15 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
 
 <script>
 	import logCommitHash from "lib/logCommitHash";
+	import syncThemeColorMeta from "@utils/syncThemeColorMeta";
+
 	// This makes it easy to see which version of the site is being served
 	logCommitHash();
+
+	// Color the browser's toolbar to match the page, and keep it matching when the system theme
+	// changes.
+	syncThemeColorMeta();
+	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => syncThemeColorMeta());
 </script>
 
 <style>
