@@ -340,6 +340,8 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
       faviconLinkEl.href = faviconUrl;
       faviconLinkEl.type = "image/png";
     } else {
+      // Replace the site's static icons (from Base.astro), so the browser shows this one.
+      document.querySelectorAll('link[rel="icon"]').forEach((link) => link.remove());
       faviconLinkEl = document.createElement("link");
       faviconLinkEl.rel = "icon";
       faviconLinkEl.href = faviconUrl;
