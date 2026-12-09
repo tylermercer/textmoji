@@ -1,68 +1,39 @@
-# Astroflare
+# Textmoji
 
-An opinionated starter for Astro on Cloudflare, based on the setup I use for [Innerhelm](https://innerhelm.com), [Evelyn Escobar Art](https://evelynescobar.art), [my personal site](https://tylermercer.net), and other projects.
+Make a custom text emoji: type some text, pick a font, colors and a border, and download it as a 128×128 PNG. It all happens in your browser, on a canvas.
 
-- Deploys to Cloudflare's global edge network
-- Uses GitHub actions for its deploy pipeline, powering daily builds and PR previews.
-- Uses the [@astrojs/cloudflare](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) adapter and Astro's new intelligent `static` build mode. This allows you to opt-in to SSR on a per-route basis by adding `export const prerender = false` to a route.
-- Provides other niceties to speed up development, outlined [below](#features).
+**Live at [textmoji.tylermercer.net](https://textmoji.tylermercer.net).**
 
-## Getting started
+## Development
 
-Install dependencies:
+You'll need Node (the version in `.nvmrc`) and [pnpm](https://pnpm.io).
 
 ```bash
+git clone --recurse-submodules git@github.com:tylermercer/textmoji.git
+cd textmoji
 pnpm install
+pnpm dev
 ```
 
-Update the project's `name` in `wrangler.jsonc`. Commit this change, but don't push yet:
+`lib/` is a git submodule of utilities shared with my other sites; if you cloned without `--recurse-submodules`, run `git submodule update --init`.
 
-```jsonc
-"name": "astroflare", // change this to what you want your Worker's name to be
-```
-
-Build the site and deploy it to Cloudflare Workers. This creates the Worker:
+Before sending a change, run:
 
 ```bash
-pnpm build
-pnpm exec wrangler deploy
+pnpm check   # type check
+pnpm test    # unit tests (Vitest)
+pnpm build   # build the site into dist/
 ```
 
-Configure the following secrets in your repository (Settings > Secrets and Variables > Actions > New Repository Secret):
+`AGENTS.md` describes how the project is set up and its conventions, and `DESIGN.md` describes how the site looks.
 
-- `CLOUDFLARE_ACCOUNT_ID` - Your Cloudflare account ID. You can get this from the Cloudflare URL after logging in (which will be of the form `dash.cloudflare.com/[account-id]`)
-- `CLOUDFLARE_API_TOKEN` - A Cloudflare API token with **Account > Workers Scripts: Edit** permission
-- `GH_PAT` - A [GitHub Personal Access Token](https://github.com/settings/tokens?type=beta) with read-only access to your repo's contents (only necessary for private repos).
+## Deploys
 
-Push your repository to Github! You should see a pipeline run appear in the Actions tab of your repository. Once this completes successfully, your project is ready for development.
+The site is an Astro site that runs on Cloudflare Workers. GitHub Actions deploys each push to `main` to production, and gives each pull request its own preview deploy, with a link to it in a comment. Both need these repository secrets:
 
-## Features
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account's ID.
+- `CLOUDFLARE_API_TOKEN`: an API token with **Account > Workers Scripts: Edit** permission.
 
-### Core folder aliases
+## Credits
 
-The folders in `src` have aliases that make it easy to reference their contents. Instead of needing to import (for example) `../../../utils/foobar.ts` to pull a utility function into a route, you can import `@utils/foobar.ts`, from anywhere in your project.
-
-Aliases are configured for the following directories:
-
-- `assets` - Image and other media files
-- `content` - Your Astro Content Collections
-- `components` - Reusable components
-- `layouts` - Astro layouts
-- `pages` - Astro routes
-- `utils` - Other utilities. I keep utility functions in this folder, each with their own file.
-
-### A dev address of its own
-
-`pnpm dev` prints an address like `http://textmoji.localhost:4321/` as well as `localhost`. Browsers send any `*.localhost` name to your machine, and keep each name's cookies and storage separate, so this site's don't mix with those of other projects you run on the same port.
-
-### Daily builds
-
-Your site will automatically be built and deployed each day at 15:00 UTC. This allows you to do scheduled posts, by filtering out posts with a future date from each build.
-
-**To remove:** Remove the `cron` trigger in `.github/workflows/prod.yml`.
-
-### Commit hash logging
-
-`@layouts/Base.astro` invokes the utility function `logCommitHash` (from `@utils`) to log the current build's commit hash on page load. This hash is provided by the deployment pipeline.
-
-**To remove:** Delete `src/utils/logCommitHash.ts`, remove the script tag from `src/layouts/Base.astro`, and delete `PUBLIC_COMMIT_HASH: ${{ ... }}` from `.github/workflows/prod.yml` and `.github/workflows/pr-deploy.yml`.
+Built by [Tyler Mercer](https://tylermercer.net), from the [Astroflare](https://github.com/tylermercer/astro-cloudflare-starter) template. The fonts come from [Google Fonts](https://fonts.google.com).
