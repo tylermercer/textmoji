@@ -80,8 +80,8 @@ $primary-dark: generateRadixColors('dark', $theme-color, $gray-color, '#111113')
         //Fonts
         //System UI from modernfontstacks.com
         --font-body: system-ui, sans-serif;
-        //Figtree on Industrial from modernfontstacks.com
-        --font-heading: 'Figtree Variable', 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif;
+        //Figtree (bold only, loaded in src/layouts/Base.astro), then Industrial from modernfontstacks.com
+        --font-heading: 'Figtree', 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif;
 
         //Line heights
         --lh--2: 2.10;

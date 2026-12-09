@@ -16,7 +16,7 @@ A plain, utilitarian tool on one page. The form and the canvas are the whole sit
 ## Type
 
 - **Body:** the system UI font (`--font-body`).
-- **Headings:** `--font-heading` names Figtree first, but the site doesn't load it, so headings use the condensed fallbacks after it ('DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow'). Bold, at `--step-4` for the page's one `<h1>`.
+- **Headings:** Figtree (`--font-heading`), bold, the only weight the site loads (from `@fontsource/figtree`, in `Base.astro`), at `--step-4` for the page's one `<h1>`. The Open Graph images use it too.
 - **Sizes:** the Utopia type scale (`--step--2` to `--step-5`), each with a line height (`--lh-*`).
 - **The textmoji's fonts** are separate: Google Fonts loaded at runtime for the canvas only (see `scripts/copy-font-metadata.cjs` and the presets in `src/pages/index.astro`).
 
