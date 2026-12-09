@@ -57,10 +57,10 @@ Aliases are configured for the following directories:
 
 Your site will automatically be built and deployed each day at 15:00 UTC. This allows you to do scheduled posts, by filtering out posts with a future date from each build.
 
-**To remove:** Remove the `cron` trigger in `.github/workflows/main.yml`.
+**To remove:** Remove the `cron` trigger in `.github/workflows/prod.yml`.
 
 ### Commit hash logging
 
 `@layouts/Base.astro` invokes the utility function `logCommitHash` (from `@utils`) to log the current build's commit hash on page load. This hash is provided by the deployment pipeline.
 
-**To remove:** Delete `src/utils/logCommitHash.ts`, remove the script tag from `src/layouts/Base.astro`, and delete `PUBLIC_COMMIT_HASH: ${{ ... }}` from `.github/workflows/main.yml`.
+**To remove:** Delete `src/utils/logCommitHash.ts`, remove the script tag from `src/layouts/Base.astro`, and delete `PUBLIC_COMMIT_HASH: ${{ ... }}` from `.github/workflows/prod.yml` and `.github/workflows/main.yml`.
