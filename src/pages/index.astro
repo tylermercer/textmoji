@@ -160,7 +160,16 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
 
 <script>
   import { prepareWithSegments, layoutWithLines } from "@chenglou/pretext";
-  import APIv2 from "@data/google-fonts-v2.json";
+  import APIv2Json from "@data/google-fonts-v2.json";
+
+  // The parts of google-font-metadata's APIv2 entries this script reads. Fonts, weights, styles
+  // and subsets are looked up by name (font ids come from the URL and the form).
+  type FontUrls = { woff2?: string; woff?: string; truetype?: string };
+  type FontMetadata = {
+    family: string;
+    variants: Record<string, Record<string, Record<string, { url: FontUrls }>>>;
+  };
+  const APIv2: Partial<Record<string, FontMetadata>> = APIv2Json;
 
   const form = document.getElementById("textmojiForm") as HTMLFormElement;
   const canvas = document.getElementById("textmojiCanvas") as HTMLCanvasElement;
@@ -258,7 +267,7 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
       fontId = "oswald"; // Use Oswald's ID
     }
 
-    const fontMetadata = APIv2[fontId];
+    const fontMetadata = APIv2[fontId]!;
     const family = fontMetadata.family;
 
     // Check if font is already loaded by FontFace
