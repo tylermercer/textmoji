@@ -11,5 +11,8 @@
     "enabled": true
   },
   // Pull requests get their own preview URLs: see the deploy workflow.
-  "preview_urls": true
+  "preview_urls": true,
+  // Settings for Workers Previews (`wrangler preview`), which the PR deploy workflow makes. Previews
+  // don't inherit production's bindings: give them their own here if the Worker gets any.
+  "previews": {}
 }
