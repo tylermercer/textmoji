@@ -19,6 +19,7 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/sitemap": "^3.7.7",
     "@chenglou/pretext": "^0.0.3",
     "@radix-ui/colors": "^3.0.0",
     "astro": "^7.4.14",

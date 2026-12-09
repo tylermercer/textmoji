@@ -3,6 +3,8 @@ import { defineConfig, envField } from 'astro/config';
 import { generateRadixColorsSassFunctions } from "./lib/plugins/sass/radix-ui-colors/generateRadixColorsSassCustomFunction";
 import { satteri } from '@astrojs/markdown-satteri';
 import { markdownOptions } from './src/markdownOptions.ts';
+import sitemap from '@astrojs/sitemap';
+import isSitemapPage from './src/utils/isSitemapPage.ts';
 import rawFonts from './lib/plugins/vite/rawFonts.js';
 
 // https://astro.build/config
@@ -19,6 +21,11 @@ export default defineConfig({
       CLAUDE_ENV: envField.boolean({ context: "client", access: "public", default: false }),
     },
   },
+  integrations: [
+    // Writes sitemap-index.xml, which robots.txt links to. Pages kept out of search engines are
+    // listed in src/utils/isSitemapPage.ts.
+    sitemap({ filter: isSitemapPage }),
+  ],
   // The site doesn't use Astro sessions. Without this, the Cloudflare adapter adds a SESSION KV
   // binding, which Workers Previews (`wrangler preview`) can't deploy because previews don't
   // inherit production bindings. Remove it if you start using sessions, and give previews their
