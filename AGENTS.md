@@ -4,7 +4,7 @@ Textmoji generates custom text emoji images in the browser: pick text, a font an
 
 ## Codebase Overview & Directories
 
-- **`src/`**: the Astro site: `components/`, `layouts/`, `pages/`, `styles/`, `utils/`, `assets/`, and `integrations/` (Astro integrations used by `astro.config.mjs`). `src/site.ts` holds the site's name, description and color. `src/data/google-fonts-v2.json` is generated on install by `scripts/copy-font-metadata.cjs` and isn't committed.
+- **`src/`**: the Astro site: `components/`, `layouts/`, `pages/`, `styles/`, `utils/` and `integrations/` (Astro integrations used by `astro.config.mjs`). `src/site.ts` holds the site's name, description and color. `src/data/google-fonts-v2.json` is generated on install by `scripts/copy-font-metadata.cjs` and isn't committed.
 - **`lib/`**: **git submodule** of utilities shared with other sites (file system caches, Vite and Sass plugins, small helpers).
 - **`scripts/`**: development and CI scripts, such as `worktree.sh` and `prune-assets-cache.ts`.
 - **`tests/`**: the mocks Vitest uses for `astro:*` modules. Unit tests sit next to the code they test, as `*.test.ts`.
