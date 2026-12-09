@@ -6,6 +6,11 @@
     // Requests for missing pages get the built 404 page (src/pages/404.astro).
     "not_found_handling": "404-page"
   },
+  // The live site's domain. Deploys keep it attached to this Worker (it was moved over from the
+  // Cloudflare Pages project the site used to deploy to).
+  "routes": [
+    { "pattern": "textmoji.tylermercer.net", "custom_domain": true }
+  ],
   "compatibility_date": "2026-08-20",
   "observability": {
     "enabled": true
