@@ -10,10 +10,11 @@
     "prepare": "node scripts/copy-font-metadata.cjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^12.6.7",
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/markdown-remark": "^7.3.10",
     "@chenglou/pretext": "^0.0.3",
     "@radix-ui/colors": "^3.0.0",
-    "astro": "^5.13.5",
+    "astro": "^7.4.14",
     "bezier-easing": "^2.1.0",
     "colorjs.io": "^0.5.2",
     "google-font-metadata": "^6.0.3",
