@@ -66,7 +66,15 @@ Before opening a pull request, run `pnpm set-pr-demo-path <path>` and commit the
 
 ## Page Metadata
 
-`src/layouts/Base.astro` writes each page's `<title>`, description, canonical link, and Open Graph and Twitter tags for link previews. Pass `title` (the page's own; the site name is added, and the home page leaves it out), `description` (defaults to `SITE_DESCRIPTION` in `src/site.ts`, which also has `SITE_NAME` and `THEME_COLOR`), and for pages with a preview image, `image` and `imageAlt`. Pass `noindex` for pages that shouldn't be in search results, such as the 404 page. Also add their paths to `UNLISTED_PATHS` in `src/utils/isSitemapPage.ts`, so `@astrojs/sitemap` leaves them out of the sitemap. Use `ogType="article"` for posts.
+`src/layouts/Base.astro` writes each page's `<title>`, description, canonical link, and Open Graph and Twitter tags for link previews. Pass `title` (the page's own; the site name is added, and the home page leaves it out), `description` (defaults to `SITE_DESCRIPTION` in `src/site.ts`, which also has `SITE_NAME` and `THEME_COLOR`), and `image` and `imageAlt` for a page with its own preview image (otherwise it gets a generated one: see below). Pass `noindex` for pages that shouldn't be in search results, such as the 404 page. Also add their paths to `UNLISTED_PATHS` in `src/utils/isSitemapPage.ts`, so `@astrojs/sitemap` leaves them out of the sitemap. Use `ogType="article"` for posts.
+
+## Open Graph Images
+
+Every page that isn't `noindex` gets a generated 1200×630 link preview image, unless it passes its own `image`. `src/pages/og-images/[...page].png.ts` renders one at build time for each page in `ogImagePages()` (`src/pages/og-images/_og-utils/pages.ts`), at `ogImagePath()` from `src/utils/ogImagePath.ts` (`/og-images/home.png`), and other pages use the home page's. To give pages their own, add them to `ogImagePages()` with their paths, titles and descriptions.
+
+- **Design:** `_og-utils/OgImage.astro`, rendered to PNG by Satori with `lib/og-image/OgImageRenderer.ts`. Satori supports only some CSS (every element is a flexbox, no custom properties), so `_og-utils/renderer.ts` passes in the theme's colors, the icon's colors and the site's name. It reads Figtree from Fontsource's static `.woff` files (`@fontsource/figtree`), since Satori can't read `.woff2`. Text doesn't flow across elements, so keep each text block to one style. Open `/og-images/home.png` in `astro dev` to see a change.
+- **Cache:** images are cached in `assets-cache/og-images`, keyed on their text, the template's source, the site's name and its colors, so changing any of them renders them again.
+- **Node at build time:** rendering needs `sharp` and `fs`. The site builds statically, without the Cloudflare adapter, so prerendering already runs in Node. If you add the adapter, set its `prerenderEnvironment: 'node'`.
 
 ## Structured Data (schema.org)
 

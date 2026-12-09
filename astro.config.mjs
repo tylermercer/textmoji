@@ -6,7 +6,6 @@ import { markdownOptions } from './src/markdownOptions.ts';
 import sitemap from '@astrojs/sitemap';
 import isSitemapPage from './src/utils/isSitemapPage.ts';
 import devHostname from './src/integrations/devHostname.ts';
-import rawFonts from './lib/plugins/vite/rawFonts.js';
 
 // https://astro.build/config
 export default defineConfig({
@@ -41,7 +40,6 @@ export default defineConfig({
     processor: satteri(markdownOptions),
   },
   vite: {
-    plugins: [rawFonts(['.woff'])],
     ssr: {
       external: [
         'astro/container',
