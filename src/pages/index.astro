@@ -213,14 +213,20 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
     let lines: LayoutLine[] = [];
     const fontStack = `"${fontFamily}", Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif`;
 
-    // Simple iterative search for the best font size
-    while (fontSize > 8) {
+    // Simple iterative search for the best font size: the largest at which the text fits
+    // without breaking inside a word. Pretext wraps like `overflow-wrap: break-word`, so a
+    // word wider than the line is split across lines; a line that ends partway through a
+    // segment (graphemeIndex isn't 0) marks such a split. If no size avoids one, use the
+    // smallest size.
+    const minFontSize = 10;
+    while (true) {
       const font = `bold ${fontSize}px ${fontStack}`;
       const prepared = prepareWithSegments(text, font);
       const lineHeight = fontSize * 1.2;
       const result = layoutWithLines(prepared, maxWidth, lineHeight);
+      const splitsWord = result.lines.some((line) => line.end.graphemeIndex !== 0);
 
-      if (result.height <= maxHeight) {
+      if ((result.height <= maxHeight && !splitsWord) || fontSize <= minFontSize) {
         lines = result.lines;
         ctx.font = font;
         break;
