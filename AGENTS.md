@@ -2,9 +2,30 @@
 
 Textmoji generates custom text emoji images in the browser: pick text, a font and colors, and it draws them on a canvas you can download. It's an Astro site deployed to Cloudflare.
 
-## Codebase
+## Codebase Overview & Directories
 
+- **`src/`**: the Astro site: `components/`, `layouts/`, `pages/`, `styles/`, `utils/`, `assets/`, and `integrations/` (Astro integrations used by `astro.config.mjs`). `src/site.ts` holds the site's name, description and color. `src/data/google-fonts-v2.json` is generated on install by `scripts/copy-font-metadata.cjs` and isn't committed.
+- **`lib/`**: **git submodule** of utilities shared with other sites (file system caches, Vite and Sass plugins, small helpers).
+- **`scripts/`**: development and CI scripts, such as `worktree.sh` and `prune-assets-cache.ts`.
+- **`tests/`**: the mocks Vitest uses for `astro:*` modules. Unit tests sit next to the code they test, as `*.test.ts`.
+- **`public/`**: files served as they are: the icons, `robots.txt`.
+- **`DESIGN.md`**: the site's visual design: its look, colors, type and components. Read it before changing how the site looks, and update it when the design changes.
 - **Markdown**: Markdown is processed by [Sätteri](https://github.com/bruits/satteri) (`@astrojs/markdown-satteri`), not remark. Its options and plugins are in `src/markdownOptions.ts`, which `src/markdownOptions.test.ts` renders sample Markdown with. Smart punctuation turns `---` into an em dash and `--` into an en dash. Sätteri plugins are written with `defineMdastPlugin`/`defineHastPlugin` from `satteri`, not as remark or rehype plugins.
+
+## TypeScript and Code Conventions
+
+- **Use `undefined` instead of `null`** for optional or missing values, in types, interfaces, schemas and helper functions.
+- **No `any`**: explicit `any` and `as any` are disallowed. Use specific types, type-safe parsing, or `unknown` with narrowing.
+
+## Git
+
+- **Never create merge commits.** To bring a branch up to date with `main`, rebase it onto `main` (`git rebase origin/main`) and push with `git push --force-with-lease`. Don't use `git merge`, or `git pull` without `--rebase` or `--ff-only`.
+
+## Styles
+
+- **Design:** read `DESIGN.md` before changing how the site looks.
+- **Avoid `!important`**: override a rule with one that comes later in the source order (or in a later layer) and has at least the same specificity.
+- **Organization**: follow [How I organize my CSS](https://tylermercer.net/posts/software/how-i-organize-my-css/), which this setup is based on. The layers are declared in `src/styles/styles.scss`.
 
 ## Known gotchas
 

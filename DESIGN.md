@@ -1,0 +1,34 @@
+# Design
+
+How the site looks, and why. Coding agents read this before changing the design (see AGENTS.md), so keep it current. The tokens it names are in `src/styles/theme.scss`; the base element styles are in `src/styles/base.scss`.
+
+## Character
+
+A plain, utilitarian tool on one page. The form and the canvas are the whole site: the page stays quiet and neutral so the textmoji, in whatever colors and font the person picks, is the only colorful thing on it.
+
+## Color
+
+- **Neutrals:** the `--gray-*` scale (Radix). The page background is `--gray-1`, text `--gray-12`, labels and secondary text `--gray-11`, and input borders `--gray-7`.
+- **Accent:** the base styles use a `--primary-*` scale for links (`--primary-11`, `--primary-12` on hover), buttons (`--primary-9`, `--primary-10` on hover) and focus outlines (`--primary-8`), but `theme.scss` doesn't define it, so those fall back to the text color. `theme.scss` defines a `--blue-*` scale that nothing uses yet.
+- **Themes:** light only in practice. `theme.scss` has dark values under `.dark` / `.dark-theme`, but nothing sets those classes, and the page doesn't follow the system's dark mode.
+- **The textmoji's defaults** are mint text (`#56f0c2`) on dark teal (`#0b5265`). The site's icon and `THEME_COLOR` (`src/site.ts`) use the same pair.
+
+## Type
+
+- **Body:** the system UI font (`--font-body`).
+- **Headings:** `--font-heading` names Figtree first, but the site doesn't load it, so headings use the condensed fallbacks after it ('DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow'). Bold, at `--step-4` for the page's one `<h1>`.
+- **Sizes:** the Utopia type scale (`--step--2` to `--step-5`), each with a line height (`--lh-*`).
+- **The textmoji's fonts** are separate: Google Fonts loaded at runtime for the canvas only (see `scripts/copy-font-metadata.cjs` and the presets in `src/pages/index.astro`).
+
+## Space and layout
+
+- **Space:** the Utopia space scale (`--space-3xs` to `--space-3xl`). Layout classes (`l-column`, `l-switcher`, `l-cluster-l`/`l-cluster-r`, `l-row`) take their gap from `l-space-*`.
+- **Width:** the page sits in `u-guttered` (60ch, centered). The color and border controls sit side by side in `l-switcher`s and stack on narrow screens.
+
+## Components
+
+- **Form fields:** full-width, with a 1px `--gray-7` border and 4px corners; labels above them in `--gray-11`. Color inputs are as tall as text inputs.
+- **Buttons:** `<button>` or `<a role="button">`, a solid block with 4px corners and `--space-xs` padding. Variants: `btn-secondary`, `btn-contrast`, `btn-danger`, `btn-outline` and `btn-icon`.
+- **Preview:** the 128×128 canvas, centered, with a 1px white border, and the download link below it.
+- **Icon:** a mint T between top and bottom rules on dark teal (`public/favicon.svg`), a textmoji in the default colors. The home page replaces the favicon with the canvas as it changes.
+- **404 page:** the same column, with a small "404" label, the heading, a line of secondary text and a button back to the generator.
