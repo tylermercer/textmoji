@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://textmoji.tylermercer.net/sitemap-index.xml
