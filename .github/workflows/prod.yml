@@ -12,9 +12,6 @@ on:
       - 'README.md'
       - 'design-docs/**'
   workflow_dispatch: # Allows running this workflow manually
-  # Rebuild every day. 15:00 UTC is morning in the Americas.
-  schedule:
-    - cron: "0 15 * * *"
 
 # One production deploy at a time, and never cancel one partway through.
 concurrency:
