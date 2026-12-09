@@ -51,6 +51,10 @@ Aliases are configured for the following directories:
 - `pages` - Astro routes
 - `utils` - Other utilities. I keep utility functions in this folder, each with their own file.
 
+### A dev address of its own
+
+`pnpm dev` prints an address like `http://textmoji.localhost:4321/` as well as `localhost`. Browsers send any `*.localhost` name to your machine, and keep each name's cookies and storage separate, so this site's don't mix with those of other projects you run on the same port.
+
 ### Daily builds
 
 Your site will automatically be built and deployed each day at 15:00 UTC. This allows you to do scheduled posts, by filtering out posts with a future date from each build.
