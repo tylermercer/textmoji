@@ -28,8 +28,6 @@ pnpm build
 pnpm exec wrangler deploy
 ```
 
-The URL it prints is `https://<worker>.<subdomain>.workers.dev`. Set `<subdomain>` as the repository variable `CLOUDFLARE_WORKERS_SUBDOMAIN` (Settings > Secrets and Variables > Actions > Variables), which pull request comments use for preview links.
-
 Configure the following secrets in your repository (Settings > Secrets and Variables > Actions > New Repository Secret):
 
 - `CLOUDFLARE_ACCOUNT_ID` - Your Cloudflare account ID. You can get this from the Cloudflare URL after logging in (which will be of the form `dash.cloudflare.com/[account-id]`)
@@ -63,4 +61,4 @@ Your site will automatically be built and deployed each day at 15:00 UTC. This a
 
 `@layouts/Base.astro` invokes the utility function `logCommitHash` (from `@utils`) to log the current build's commit hash on page load. This hash is provided by the deployment pipeline.
 
-**To remove:** Delete `src/utils/logCommitHash.ts`, remove the script tag from `src/layouts/Base.astro`, and delete `PUBLIC_COMMIT_HASH: ${{ ... }}` from `.github/workflows/prod.yml` and `.github/workflows/main.yml`.
+**To remove:** Delete `src/utils/logCommitHash.ts`, remove the script tag from `src/layouts/Base.astro`, and delete `PUBLIC_COMMIT_HASH: ${{ ... }}` from `.github/workflows/prod.yml` and `.github/workflows/pr-deploy.yml`.
