@@ -8,16 +8,10 @@ name: Build and Deploy to Cloudflare Workers
 # - CLOUDFLARE_WORKERS_SUBDOMAIN (the <subdomain> in https://textmoji.<subdomain>.workers.dev)
 
 on:
-  # schedule: # Run at 15:00 UTC every day
-  #   - cron: "0 15 * * *"
-  push: # Run on pushes to main
-    branches:
-      - main
   pull_request: # Run on pull requests
     types:
       - opened
       - synchronize
-  workflow_dispatch: # Allows running this workflow manually
 
 jobs:
   build:
@@ -78,16 +72,8 @@ jobs:
           PUBLIC_COMMIT_HASH: ${{ steps.extract_vars.outputs.sha_short }}
         run: pnpm build
 
-      - name: Deploy to Cloudflare Workers (main)
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: pnpm exec wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
       - name: Deploy to Cloudflare Workers (pull request)
         id: deploy_preview
-        if: github.event_name == 'pull_request'
         run: pnpm exec wrangler versions upload --preview-alias=${{ steps.extract_vars.outputs.slugified_branch }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
