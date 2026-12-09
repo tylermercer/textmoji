@@ -9,7 +9,7 @@ A plain, utilitarian tool on one page. The form and the canvas are the whole sit
 ## Color
 
 - **Neutrals:** the `--gray-*` scale (Radix). The page background is `--gray-1`, text `--gray-12`, labels and secondary text `--gray-11`, and input borders `--gray-7`.
-- **Accent:** the base styles use a `--primary-*` scale for links (`--primary-11`, `--primary-12` on hover), buttons (`--primary-9`, `--primary-10` on hover) and focus outlines (`--primary-8`), but `theme.scss` doesn't define it, so those fall back to the text color. `theme.scss` defines a `--blue-*` scale that nothing uses yet.
+- **Accent:** the `--primary-*` scale, generated at build time from `THEME_COLOR` (dark teal, `#0b5265`) with Radix's custom palette generator, so `--primary-9` is the theme color itself. Links are `--primary-11` (`--primary-12` on hover), buttons `--primary-9` (`--primary-10` on hover) and focus outlines `--primary-8`.
 - **Themes:** light only in practice. `theme.scss` has dark values under `.dark` / `.dark-theme`, but nothing sets those classes, and the page doesn't follow the system's dark mode.
 - **The textmoji's defaults** are mint text (`#56f0c2`) on dark teal (`#0b5265`). The site's icon and `THEME_COLOR` (`src/site.ts`) use the same pair.
 
