@@ -156,7 +156,8 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
 </style>
 
 <script>
-  import { prepareWithSegments, layoutWithLines } from "@chenglou/pretext";
+  import { prepareWithSegments, layoutWithLines, type LayoutLine } from "@chenglou/pretext";
+  import { centerTextInk } from "@utils/centerTextInk";
   import APIv2Json from "@data/google-fonts-v2.json";
 
   // The parts of google-font-metadata's APIv2 entries this script reads. Fonts, weights, styles
@@ -209,8 +210,7 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
     const maxHeight = 128 - paddingY * 2;
 
     let fontSize = 128; // Start large and shrink
-    let lines: any[] = [];
-    let totalHeight = 0;
+    let lines: LayoutLine[] = [];
     const fontStack = `"${fontFamily}", Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif`;
 
     // Simple iterative search for the best font size
@@ -222,7 +222,6 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
 
       if (result.height <= maxHeight) {
         lines = result.lines;
-        totalHeight = result.height;
         ctx.font = font;
         break;
       }
@@ -230,18 +229,21 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
     }
 
     ctx.fillStyle = textColor;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
 
-    const startY = (128 - totalHeight) / 2;
-    const lineHeight = fontSize * 1.2;
+    // Center the glyphs themselves: "middle" and "center" center the font's box, which
+    // fonts pad unevenly, and wrapped lines keep their trailing spaces.
+    const lineTexts = lines.map((line) => line.text.trim());
+    const positions = centerTextInk(
+      lineTexts.map((lineText) => ctx.measureText(lineText)),
+      fontSize * 1.2,
+      128 / 2,
+      128 / 2,
+    );
 
-    lines.forEach((line, i) => {
-      ctx.fillText(
-        line.text,
-        128 / 2,
-        startY + i * lineHeight + lineHeight / 2
-      );
+    lineTexts.forEach((lineText, i) => {
+      ctx.fillText(lineText, positions[i].x, positions[i].y);
     });
 
     // Update download link
