@@ -16,6 +16,7 @@
     "0012-pr-deploy-duration": "applied",
     "0013-pr-demo-path": "applied",
     "0014-prune-assets-cache": "applied",
-    "0015-upgrade-to-astro-7-4": "applied"
+    "0015-upgrade-to-astro-7-4": "applied",
+    "0016-satteri-markdown": "applied"
   }
 }
