@@ -7,6 +7,8 @@ import rawFonts from './lib/plugins/vite/rawFonts.js';
 
 // https://astro.build/config
 export default defineConfig({
+  // The site's address, which canonical and Open Graph URLs start with.
+  site: 'https://textmoji.tylermercer.net',
   env: {
     schema: {
       // The commit being built, logged in the browser console. Set by CI.

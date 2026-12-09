@@ -17,6 +17,7 @@
     "0013-pr-demo-path": "applied",
     "0014-prune-assets-cache": "applied",
     "0015-upgrade-to-astro-7-4": "applied",
-    "0016-satteri-markdown": "applied"
+    "0016-satteri-markdown": "applied",
+    "0017-page-metadata": "applied"
   }
 }
