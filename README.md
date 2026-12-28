@@ -27,6 +27,10 @@ pnpm build   # build the site into dist/
 
 `AGENTS.md` describes how the project is set up and its conventions, and `DESIGN.md` describes how the site looks.
 
+## Environment variables and secrets
+
+[Varlock](https://varlock.dev) checks the site's environment variables against `.env.schema`, which lists each one with its type, whether it's required and whether it's a secret. Code reads them with `import { ENV } from 'varlock/env'`. Put your own values, including secrets, in `.env.local` (git-ignored), and declare each one in `.env.schema`: Varlock treats a key it doesn't know as a secret. Deploys run through `varlock-wrangler`, which uploads the variables to the Worker. Run `pnpm exec varlock load` to see whether everything's set.
+
 ## Deploys
 
 The site is an Astro site that runs on Cloudflare Workers. GitHub Actions deploys each push to `main` to production, and gives each pull request its own preview deploy, with a link to it in a comment. Both need these repository secrets:
