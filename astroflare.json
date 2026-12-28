@@ -26,7 +26,7 @@
     "0023-dev-hostname": "applied",
     "0025-worktree-script": "applied",
     "0026-agents-md-conventions": "applied",
-    "0027-og-images": "applied",
+    "0027-og-images": { "status": "applied", "revision": 2 },
     "0028-cloudflare-workers-types": "applied",
     "0029-anti-linkrot": "applied"
   }
