@@ -26,6 +26,7 @@
     "astro": "^7.4.14",
     "bezier-easing": "^2.1.0",
     "colorjs.io": "^0.5.2",
+    "colorpicker": "github:wipeautcrafter/jscolorpicker#9783d6a5a66f658c747f63a1cc4b819066f1767d",
     "fontpicker": "github:wipeautcrafter/jsfontpicker#a7b91f08fe5c9d087d32543b1469cd624d7f3d8d",
     "immutable": "^5.2.1",
     "modern-normalize": "^3.0.1",

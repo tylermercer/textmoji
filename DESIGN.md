@@ -27,7 +27,7 @@ A plain, utilitarian tool on one page. The form and the canvas are the whole sit
 
 ## Components
 
-- **Form fields:** full-width, with a 1px `--gray-7` border and 4px corners; labels above them in `--gray-11`. Color inputs are as tall as text inputs.
+- **Form fields:** full-width, with a 1px `--gray-7` border and 4px corners; labels above them in `--gray-11`. Color fields are as tall as text inputs, and show the color's hex code and a swatch. They open [jscolorpicker](https://www.jscolorpicker.com/)'s dialog, whose `--cp-*` colors `src/pages/index.astro` sets from the site's scales.
 - **Font picker:** a button that looks like the other form fields and names the chosen font, set in that font. It opens [jsfontpicker](https://www.jsfontpicker.com/)'s dialog, whose `--fp-*` colors `FontPicker.astro` sets from the site's scales.
 - **Buttons:** `<button>` or `<a role="button">`, a solid block with 4px corners and `--space-xs` padding. Variants: `btn-secondary`, `btn-contrast`, `btn-danger`, `btn-outline` and `btn-icon`.
 - **Preview:** the 128×128 canvas, centered, with a 1px white border, and the download link below it.
