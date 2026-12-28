@@ -80,7 +80,7 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
       </label>
       <label>
         Font Family
-        <FontPicker name="fontFamily" id="fontFamily" initialValue="oswald"/>
+        <FontPicker name="fontFamily" id="fontPicker" />
       </label>
       <details>
         <summary>Presets</summary>
@@ -158,16 +158,7 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
 <script>
   import { prepareWithSegments, layoutWithLines, type LayoutLine } from "@chenglou/pretext";
   import { centerTextInk } from "@utils/centerTextInk";
-  import APIv2Json from "@data/google-fonts-v2.json";
-
-  // The parts of google-font-metadata's APIv2 entries this script reads. Fonts, weights, styles
-  // and subsets are looked up by name (font ids come from the URL and the form).
-  type FontUrls = { woff2?: string; woff?: string; truetype?: string };
-  type FontMetadata = {
-    family: string;
-    variants: Record<string, Record<string, Record<string, { url: FontUrls }>>>;
-  };
-  const APIv2: Partial<Record<string, FontMetadata>> = APIv2Json;
+  import createFontPicker from "@utils/createFontPicker";
 
   const form = document.getElementById("textmojiForm") as HTMLFormElement;
   const canvas = document.getElementById("textmojiCanvas") as HTMLCanvasElement;
@@ -260,86 +251,30 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
     downloadLink.textContent = "Download Textmoji";
   }
 
-  async function loadAndApplyFont(fontId: string): Promise<string> {
-    if (!fontId || !APIv2[fontId]) {
-      console.warn(`Font '${fontId}' not found in metadata. Using default Oswald.`);
-      // Attempt to load Oswald if the requested font isn't found or if fontId is null/empty
-      const defaultFontMetadata = APIv2["oswald"];
-      if (!defaultFontMetadata) { // Should not happen if Inter is in APIv2
-         console.error("Default font Oswald not found in metadata!");
-         return "Oswald"; // Fallback family name
-      }
-      fontId = "oswald"; // Use Oswald's ID
-    }
+  const fontPicker = createFontPicker(
+    document.getElementById("fontPicker") as HTMLButtonElement,
+    form.elements.namedItem("fontFamily") as HTMLInputElement,
+  );
 
-    const fontMetadata = APIv2[fontId]!;
-    const family = fontMetadata.family;
-
-    // Check if font is already loaded by FontFace
-    const isFontLoaded = Array.from(document.fonts).some(ff => ff.family === family && ff.status === 'loaded');
-    if (isFontLoaded) {
-      console.log(`${family} font already loaded.`);
-      return family;
-    }
-
-
-    // Try to find '400' weight, 'normal' style, 'latin' subset
-    let variantUrl: string | undefined;
-    const variants = fontMetadata.variants;
-
-    if (variants["400"]?.normal?.latin?.url.woff2) {
-      variantUrl = variants["400"].normal.latin.url.woff2;
-    } else if (variants["regular"]?.normal?.latin?.url.woff2) { // Some fonts use 'regular' instead of '400'
-      variantUrl = variants["regular"].normal.latin.url.woff2;
-    } else {
-      // Fallback: try to find the first available variant URL (woff2 preferred)
-      const firstWeightKey = Object.keys(variants)[0];
-      if (firstWeightKey) {
-        const firstStyleKey = Object.keys(variants[firstWeightKey])[0];
-        if (firstStyleKey) {
-          const firstSubsetKey = Object.keys(
-            variants[firstWeightKey][firstStyleKey],
-          )[0];
-          if (firstSubsetKey) {
-            const urls =
-              variants[firstWeightKey][firstStyleKey][firstSubsetKey].url;
-            variantUrl = urls.woff2 || urls.woff || urls.truetype;
-          }
-        }
-      }
-    }
-
-    if (!variantUrl) {
-      console.error(`No suitable font variant found for ${family}. Using as-is.`);
-      return family; // Return family name even if not loaded, CSS might find it locally
-    }
-
-    const fontFace = new FontFace(family, `url(${variantUrl})`);
-
-    try {
-      const loadedFont = await fontFace.load();
-      document.fonts.add(loadedFont);
-      console.log(`${family} font loaded and added.`);
-      return family;
-    } catch (err) {
-      console.error(`Failed to load font ${family}:`, err);
-      return family; // Return family name even if loading failed
-    }
-  }
+  // Counts calls to update(), so that one whose font loads slowly doesn't draw over a later one.
+  let latestUpdate = 0;
 
   const update = async () => {
     const formData = new FormData(form);
-    const selectedFontId = formData.get("fontFamily") as string || "inter"; // Default to Inter
+    const text = formData.get("text") as string;
+    fontPicker.setPreviewText(text);
 
-    const fontFamilyToUse = await loadAndApplyFont(selectedFontId);
+    const thisUpdate = ++latestUpdate;
+    const fontFamily = await fontPicker.loadFont(text);
+    if (thisUpdate !== latestUpdate) return;
 
     generateTextmoji(
-      formData.get("text") as string,
+      text,
       formData.get("textColor") as string,
       formData.get("bgColor") as string,
       formData.get("borderColor") as string,
       formData.get("borderStyle") as "none" | "topBottom" | "all",
-      fontFamilyToUse,
+      fontFamily,
     );
 
     // Update favicon
@@ -371,14 +306,14 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
     history.replaceState(null, "", `?${search}`);
   });
 
-  const loadFromSearchParams = async () => {
+  const loadFromSearchParams = () => {
     const search = new URLSearchParams(window.location.search);
     const paramsToSet: { [key: string]: string | null } = {
       textColor: search.get("textColor"),
       bgColor: search.get("bgColor"),
       borderColor: search.get("borderColor"),
       borderStyle: search.get("borderStyle"),
-      // fontFamily handled separately below for default logic
+      // fontFamily is handled by the font picker, below
     };
 
     for (const key in paramsToSet) {
@@ -390,26 +325,12 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
       }
     }
 
-    const fontPickerEl = form.querySelector('select[name="fontFamily"]') as HTMLSelectElement | null;
-    const initialFontIdFromUrl = search.get("fontFamily");
-
-    if (initialFontIdFromUrl && APIv2[initialFontIdFromUrl]) { // Check if font exists in APIv2
-      if (fontPickerEl) fontPickerEl.value = initialFontIdFromUrl;
-      await loadAndApplyFont(initialFontIdFromUrl); // Ensure it's loaded
-    } else {
-      if (fontPickerEl) fontPickerEl.value = "oswald"; // Set visual default to Inter
-      // update() will then call loadAndApplyFont("inter") if selectedFontId becomes "inter"
-      // or if the first option is chosen and loadAndApplyFont defaults.
-      // Explicitly loading oswald here if it's not in URL ensures it's ready if needed by update()
-      await loadAndApplyFont("oswald");
-    }
+    fontPicker.setFontId(search.get("fontFamily"));
   };
 
   // Initialize page
-  (async () => {
-    await loadFromSearchParams();
-    await update();
-  })();
+  loadFromSearchParams();
+  await update();
 
   document.addEventListener("click", async (e) => {
     // Use replacestate for preset clicks
@@ -417,7 +338,7 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
       e.preventDefault(); // Prevent navigation
       const search = new URLSearchParams(new URL(e.target.href).search);
       history.replaceState(null, "", `?${search.toString()}`);
-      await loadFromSearchParams(); // Reload all params from the new URL
+      loadFromSearchParams(); // Reload all params from the new URL
       await update(); // Re-generate textmoji
     }
   });

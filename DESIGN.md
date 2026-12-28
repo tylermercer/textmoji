@@ -18,7 +18,7 @@ A plain, utilitarian tool on one page. The form and the canvas are the whole sit
 - **Body:** the system UI font (`--font-body`).
 - **Headings:** Figtree (`--font-heading`), bold, the only weight the site loads (from `@fontsource/figtree`, in `Base.astro`), at `--step-4` for the page's one `<h1>`. The Open Graph images use it too.
 - **Sizes:** the Utopia type scale (`--step--2` to `--step-5`), each with a line height (`--lh-*`).
-- **The textmoji's fonts** are separate: Google Fonts loaded at runtime for the canvas only (see `scripts/copy-font-metadata.cjs` and the presets in `src/pages/index.astro`).
+- **The textmoji's fonts** are separate: any Google Font, always in bold, loaded at runtime for the canvas and the font picker (see `src/utils/createFontPicker.ts`, and the presets in `src/pages/index.astro`).
 
 ## Space and layout
 
@@ -28,6 +28,7 @@ A plain, utilitarian tool on one page. The form and the canvas are the whole sit
 ## Components
 
 - **Form fields:** full-width, with a 1px `--gray-7` border and 4px corners; labels above them in `--gray-11`. Color inputs are as tall as text inputs.
+- **Font picker:** a button that looks like the other form fields and names the chosen font, set in that font. It opens [jsfontpicker](https://www.jsfontpicker.com/)'s dialog, whose `--fp-*` colors `FontPicker.astro` sets from the site's scales.
 - **Buttons:** `<button>` or `<a role="button">`, a solid block with 4px corners and `--space-xs` padding. Variants: `btn-secondary`, `btn-contrast`, `btn-danger`, `btn-outline` and `btn-icon`.
 - **Preview:** the 128×128 canvas, centered, with a 1px white border, and the download link below it.
 - **Icon:** a mint T between top and bottom rules on dark teal (`public/favicon.svg`), a textmoji in the default colors. The home page replaces the favicon with the canvas as it changes.

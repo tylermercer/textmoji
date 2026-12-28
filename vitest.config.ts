@@ -12,7 +12,6 @@ export default defineConfig({
       '@assets': new URL('./src/assets', import.meta.url).pathname,
       '@layouts': new URL('./src/layouts', import.meta.url).pathname,
       '@utils': new URL('./src/utils', import.meta.url).pathname,
-      '@data': new URL('./src/data', import.meta.url).pathname,
       // Astro's virtual modules don't exist outside Astro; these stand in for them.
       'astro:env/client': new URL('./tests/mocks/astro-env-client.ts', import.meta.url).pathname,
     },
