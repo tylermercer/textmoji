@@ -35,6 +35,9 @@ importers:
       colorjs.io:
         specifier: ^0.5.2
         version: 0.5.2
+      colorpicker:
+        specifier: github:wipeautcrafter/jscolorpicker#9783d6a5a66f658c747f63a1cc4b819066f1767d
+        version: https://codeload.github.com/wipeautcrafter/jscolorpicker/tar.gz/9783d6a5a66f658c747f63a1cc4b819066f1767d
       fontpicker:
         specifier: github:wipeautcrafter/jsfontpicker#a7b91f08fe5c9d087d32543b1469cd624d7f3d8d
         version: https://codeload.github.com/wipeautcrafter/jsfontpicker/tar.gz/a7b91f08fe5c9d087d32543b1469cd624d7f3d8d
@@ -1426,6 +1429,10 @@ packages:
 
   colorjs.io@0.5.2:
     resolution: {integrity: sha512-twmVoizEW7ylZSN32OgKdXRmo1qg+wT5/6C3xu5b9QsWzSFAhHLn2xd8ro0diCsKfCj1RdaTP/nrcW+vAoQPIw==}
+
+  colorpicker@https://codeload.github.com/wipeautcrafter/jscolorpicker/tar.gz/9783d6a5a66f658c747f63a1cc4b819066f1767d:
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/wipeautcrafter/jscolorpicker/tar.gz/9783d6a5a66f658c747f63a1cc4b819066f1767d}
+    version: 0.0.0
 
   combined-stream@1.0.8:
     resolution: {integrity: sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==}
@@ -4459,6 +4466,8 @@ snapshots:
   color-name@1.1.4: {}
 
   colorjs.io@0.5.2: {}
+
+  colorpicker@https://codeload.github.com/wipeautcrafter/jscolorpicker/tar.gz/9783d6a5a66f658c747f63a1cc4b819066f1767d: {}
 
   combined-stream@1.0.8:
     dependencies:

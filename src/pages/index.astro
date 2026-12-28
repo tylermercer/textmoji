@@ -1,6 +1,7 @@
 ---
 import Layout from "@layouts/Base.astro";
 import FontPicker from "@components/FontPicker.astro";
+import "colorpicker/dist/colorpicker.css";
 
 const themes = {
   "Oceanic (Default)": {
@@ -145,6 +146,20 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
   .borders {
     --l-switcher-threshold: 10rem;
   }
+  /* The color pickers' buttons and dialogs (see createColorPicker.ts). They set these on :root. */
+  :global(body) {
+    --cp-body-bg: var(--gray-1);
+    --cp-body-color: var(--gray-12);
+    --cp-border-color: var(--gray-7);
+    --cp-hover-color: var(--gray-8);
+    --cp-tertiary-color: var(--gray-11);
+    --cp-border-radius-sm: 4px;
+    --cp-size: calc(1lh + 2.7 * var(--space-2xs));
+  }
+  :global(.color-picker) {
+    width: 100%;
+    color: var(--gray-12);
+  }
   canvas {
     border: 1px solid white;
   }
@@ -158,6 +173,7 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
 <script>
   import { prepareWithSegments, layoutWithLines, type LayoutLine } from "@chenglou/pretext";
   import { centerTextInk } from "@utils/centerTextInk";
+  import createColorPicker from "@utils/createColorPicker";
   import createFontPicker from "@utils/createFontPicker";
 
   const form = document.getElementById("textmojiForm") as HTMLFormElement;
@@ -166,6 +182,10 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
   const downloadLink = document.getElementById(
     "downloadLink",
   ) as HTMLAnchorElement;
+  const colorPickers = ["textColor", "bgColor", "borderColor"].map((name) => ({
+    name,
+    picker: createColorPicker(form.elements.namedItem(name) as HTMLInputElement),
+  }));
 
   function generateTextmoji(
     text: string,
@@ -309,9 +329,6 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
   const loadFromSearchParams = () => {
     const search = new URLSearchParams(window.location.search);
     const paramsToSet: { [key: string]: string | null } = {
-      textColor: search.get("textColor"),
-      bgColor: search.get("bgColor"),
-      borderColor: search.get("borderColor"),
       borderStyle: search.get("borderStyle"),
       // fontFamily is handled by the font picker, below
     };
@@ -323,6 +340,11 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
           (input as HTMLInputElement | HTMLSelectElement).value = paramsToSet[key]!;
         }
       }
+    }
+
+    for (const { name, picker } of colorPickers) {
+      const color = search.get(name);
+      if (color) picker.setColor(color);
     }
 
     fontPicker.setFontId(search.get("fontFamily"));
