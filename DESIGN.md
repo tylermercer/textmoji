@@ -27,8 +27,8 @@ A plain, utilitarian tool on one page, in the visual language its sibling sites 
 
 ## Space and layout
 
-- **Space:** the Utopia space scale (`--space-3xs` to `--space-3xl`). Layout classes (`l-column`, `l-switcher`, `l-cluster-l`/`l-cluster-r`, `l-row`) take their gap from `l-space-*`.
-- **Width:** the page sits in `u-guttered` (60ch, centered). The color and border controls sit side by side in `l-switcher`s and stack on narrow screens.
+- **Space:** the Utopia space scale (`--space-3xs` to `--space-3xl`). Layout classes (`l-column`, `l-switcher`, `l-cluster-l`/`l-cluster-r`, `l-row`, `l-sidebar`) take their gap from `l-space-*`.
+- **Width:** the home page sits in `u-guttered-lg` (90ch, centered), with the form on the left and the preview in a 16rem sidebar on the right (`l-sidebar l-sidebar-r`). On narrow screens, the preview goes below the form. The color and border controls sit side by side in `l-switcher`s and stack on narrow screens.
 
 ## Components
 

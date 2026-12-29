@@ -25,6 +25,28 @@
         }
     }
 
+    // A fixed-width sidebar next to content that fills the rest, stacked when the content would
+    // be narrower than --l-sidebar-content-min-width. The sidebar is the first child, on the left;
+    // with l-sidebar-r, it's the last child, on the right.
+    .l-sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--l-space, var(--space-m));
+    }
+
+    .l-sidebar:not(.l-sidebar-r)> :first-child,
+    .l-sidebar-r> :last-child {
+        flex-basis: var(--l-sidebar-width, 20rem);
+        flex-grow: 1;
+    }
+
+    .l-sidebar:not(.l-sidebar-r)> :last-child,
+    .l-sidebar-r> :first-child {
+        flex-basis: 0;
+        flex-grow: 999;
+        min-inline-size: var(--l-sidebar-content-min-width, 50%);
+    }
+
     .l-row {
         display: flex;
         flex-wrap: wrap;
