@@ -4,26 +4,25 @@
 
 // THEME_COLOR in src/site.ts, the default textmoji background. Keep them the same.
 $theme-color: '#0b5265';
-// The color the `--gray-*` scale below was generated from: its `--gray-9`.
+// The color the `--gray-*` scale is generated from: its `--gray-9`.
 $gray-color: '#8b8d98';
 
-$primary-light: generateRadixColors('light', $theme-color, $gray-color, '#ffffff');
-$primary-dark: generateRadixColors('dark', $theme-color, $gray-color, '#111113');
+// The accent and neutral scales, `--primary-*` and `--gray-*`, are generated at build time with
+// Radix's custom palette generator (lib/plugins/sass/radix-ui-colors). The Open Graph images
+// generate theirs the same way (src/pages/og-images/_og-utils/renderer.ts).
+@mixin scales($appearance, $background) {
+    $colors: generateRadixColors($appearance, $theme-color, $gray-color, $background);
 
-@mixin primary-scale($colors) {
     @include radix.output-css-variables(radix.generate-css-variables('primary',
             map.get($colors, 'accentScale'),
             map.get($colors, 'accentScaleAlpha'),
             map.get($colors, 'accentSurface'),
             map.get($colors, 'accentContrast')));
-}
-
-@mixin primary-scale-wide-gamut($colors) {
-    @include radix.output-css-variables(radix.generate-wide-gamut-css-variables('primary',
-            map.get($colors, 'accentScaleWideGamut'),
-            map.get($colors, 'accentScaleAlphaWideGamut'),
-            map.get($colors, 'accentSurfaceWideGamut'),
-            map.get($colors, 'accentContrast')));
+    @include radix.output-css-variables(radix.generate-css-variables('gray',
+            map.get($colors, 'grayScale'),
+            map.get($colors, 'grayScaleAlpha'),
+            map.get($colors, 'graySurface'),
+            map.get($colors, 'grayContrast')));
 }
 
 @layer theme {
@@ -78,20 +77,21 @@ $primary-dark: generateRadixColors('dark', $theme-color, $gray-color, '#111113')
         --step-5: 2.4883rem;
 
         //Fonts
-        //System UI from modernfontstacks.com
-        --font-body: system-ui, sans-serif;
-        //Figtree (bold only, loaded in src/layouts/Base.astro), then Industrial from modernfontstacks.com
-        --font-heading: 'Figtree', 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif;
+        //Figtree, loaded in src/layouts/Base.astro
+        --font-body: 'Figtree', system-ui, sans-serif;
+        --font-heading: var(--font-body);
+
+        // There are no radius or shadow tokens: corners are square and surfaces are flat.
 
         //Line heights
         --lh--2: 2.10;
         --lh--1: 1.80;
         --lh-0: 1.60;
-        --lh-1: 1.30;
-        --lh-2: 1.10;
-        --lh-3: 1;
-        --lh-4: 1;
-        --lh-5: 1;
+        --lh-1: 1.35;
+        --lh-2: 1.20;
+        --lh-3: 1.15;
+        --lh-4: 1.10;
+        --lh-5: 1.05;
 
         //Necessary to scale with system preference on iOS
         font: -apple-system-body;
@@ -101,198 +101,21 @@ $primary-dark: generateRadixColors('dark', $theme-color, $gray-color, '#111113')
         }
     }
 
-    // The accent scale, `--primary-*`, is generated at build time from THEME_COLOR (src/site.ts),
-    // with Radix's custom palette generator (lib/plugins/sass/radix-ui-colors). The Open Graph
-    // images generate theirs the same way (src/pages/og-images/_og-utils/renderer.ts).
-    :root,
-    .light,
-    .light-theme {
-        @include primary-scale($primary-light);
-    }
-
-    @supports (color: color(display-p3 1 1 1)) {
-        @media (color-gamut: p3) {
-
-            :root,
-            .light,
-            .light-theme {
-                @include primary-scale-wide-gamut($primary-light);
-            }
-        }
-    }
-
-    :root,
-    .light,
-    .light-theme {
-        --gray-1: #fcfcfd;
-        --gray-2: #f9f9fb;
-        --gray-3: #eff0f3;
-        --gray-4: #e7e8ec;
-        --gray-5: #e0e1e6;
-        --gray-6: #d8d9e0;
-        --gray-7: #cdced7;
-        --gray-8: #b9bbc6;
-        --gray-9: #8b8d98;
-        --gray-10: #80828d;
-        --gray-11: #62636c;
-        --gray-12: #1e1f24;
-
-        --gray-a1: #00005503;
-        --gray-a2: #00005506;
-        --gray-a3: #00104010;
-        --gray-a4: #000b3618;
-        --gray-a5: #0009321f;
-        --gray-a6: #00073527;
-        --gray-a7: #00063332;
-        --gray-a8: #00083046;
-        --gray-a9: #00051d74;
-        --gray-a10: #00051b7f;
-        --gray-a11: #0002119d;
-        --gray-a12: #000107e1;
-
-        --gray-contrast: #FFFFFF;
-        --gray-surface: #ffffffcc;
-        --gray-indicator: #8b8d98;
-        --gray-track: #8b8d98;
-    }
-
-    @supports (color: color(display-p3 1 1 1)) {
-        @media (color-gamut: p3) {
-
-            :root,
-            .light,
-            .light-theme {
-                --gray-1: oklch(99.1% 0.0015 277.7);
-                --gray-2: oklch(98.2% 0.003 277.7);
-                --gray-3: oklch(95.6% 0.0045 277.7);
-                --gray-4: oklch(93.1% 0.0061 277.7);
-                --gray-5: oklch(91% 0.0077 277.7);
-                --gray-6: oklch(88.8% 0.0093 277.7);
-                --gray-7: oklch(85.3% 0.0117 277.7);
-                --gray-8: oklch(79.4% 0.016 277.7);
-                --gray-9: oklch(64.6% 0.0165 277.7);
-                --gray-10: oklch(61% 0.0161 277.7);
-                --gray-11: oklch(50.3% 0.0139 277.7);
-                --gray-12: oklch(24.1% 0.0099 277.7);
-
-                --gray-a1: color(display-p3 0.0235 0.0235 0.349 / 0.012);
-                --gray-a2: color(display-p3 0.0235 0.0235 0.349 / 0.024);
-                --gray-a3: color(display-p3 0.0078 0.0667 0.2549 / 0.063);
-                --gray-a4: color(display-p3 0.0118 0.051 0.2157 / 0.095);
-                --gray-a5: color(display-p3 0.0039 0.0392 0.2 / 0.122);
-                --gray-a6: color(display-p3 0.0039 0.0275 0.1804 / 0.153);
-                --gray-a7: color(display-p3 0.0078 0.0275 0.1843 / 0.197);
-                --gray-a8: color(display-p3 0.0039 0.0314 0.1765 / 0.275);
-                --gray-a9: color(display-p3 0.0039 0.0196 0.1059 / 0.455);
-                --gray-a10: color(display-p3 0.0039 0.0196 0.098 / 0.499);
-                --gray-a11: color(display-p3 0 0.0078 0.0588 / 0.616);
-                --gray-a12: color(display-p3 0 0.0039 0.0275 / 0.883);
-
-                --gray-contrast: #FFFFFF;
-                --gray-surface: color(display-p3 1 1 1 / 80%);
-                --gray-indicator: oklch(64.6% 0.0165 277.7);
-                --gray-track: oklch(64.6% 0.0165 277.7);
-            }
-        }
-    }
-
-    .dark,
-    .dark-theme {
-        @include primary-scale($primary-dark);
-    }
-
-    @supports (color: color(display-p3 1 1 1)) {
-        @media (color-gamut: p3) {
-
-            .dark,
-            .dark-theme {
-                @include primary-scale-wide-gamut($primary-dark);
-            }
-        }
-    }
-
-    .dark,
-    .dark-theme {
-        --gray-1: #111113;
-        --gray-2: #19191b;
-        --gray-3: #222325;
-        --gray-4: #292a2e;
-        --gray-5: #303136;
-        --gray-6: #393a40;
-        --gray-7: #46484f;
-        --gray-8: #5f606a;
-        --gray-9: #6c6e79;
-        --gray-10: #797b86;
-        --gray-11: #b2b3bd;
-        --gray-12: #eeeef0;
-
-        --gray-a1: #1111bb03;
-        --gray-a2: #cbcbf90b;
-        --gray-a3: #d6e2f916;
-        --gray-a4: #d1d9f920;
-        --gray-a5: #d7ddfd28;
-        --gray-a6: #d9defc33;
-        --gray-a7: #dae2fd43;
-        --gray-a8: #e0e3fd60;
-        --gray-a9: #e0e4fd70;
-        --gray-a10: #e3e7fd7e;
-        --gray-a11: #eff0feb9;
-        --gray-a12: #fdfdffef;
-
-        --gray-contrast: #FFFFFF;
-        --gray-surface: rgba(0, 0, 0, 0.05);
-        --gray-indicator: #6c6e79;
-        --gray-track: #6c6e79;
-    }
-
-    @supports (color: color(display-p3 1 1 1)) {
-        @media (color-gamut: p3) {
-
-            .dark,
-            .dark-theme {
-                --gray-1: oklch(17.8% 0.0042 277.7);
-                --gray-2: oklch(21.5% 0.004 277.7);
-                --gray-3: oklch(25.5% 0.0055 277.7);
-                --gray-4: oklch(28.4% 0.0075 277.7);
-                --gray-5: oklch(31.4% 0.0089 277.7);
-                --gray-6: oklch(35% 0.01 277.7);
-                --gray-7: oklch(40.2% 0.0121 277.7);
-                --gray-8: oklch(49.2% 0.0157 277.7);
-                --gray-9: oklch(54% 0.0167 277.7);
-                --gray-10: oklch(58.6% 0.0165 277.7);
-                --gray-11: oklch(77% 0.0138 277.7);
-                --gray-12: oklch(94.9% 0.0026 277.7);
-
-                --gray-a1: color(display-p3 0.0667 0.0667 0.9412 / 0.009);
-                --gray-a2: color(display-p3 0.8 0.8 0.9804 / 0.043);
-                --gray-a3: color(display-p3 0.851 0.898 0.9882 / 0.085);
-                --gray-a4: color(display-p3 0.8392 0.8706 1 / 0.122);
-                --gray-a5: color(display-p3 0.8471 0.8745 1 / 0.156);
-                --gray-a6: color(display-p3 0.8784 0.898 1 / 0.194);
-                --gray-a7: color(display-p3 0.8745 0.9059 0.9961 / 0.257);
-                --gray-a8: color(display-p3 0.8941 0.9059 1 / 0.37);
-                --gray-a9: color(display-p3 0.8902 0.9098 1 / 0.433);
-                --gray-a10: color(display-p3 0.902 0.9176 1 / 0.488);
-                --gray-a11: color(display-p3 0.9451 0.949 1 / 0.719);
-                --gray-a12: color(display-p3 0.9922 0.9922 1 / 0.937);
-
-                --gray-contrast: #FFFFFF;
-                --gray-surface: color(display-p3 0 0 0 / 5%);
-                --gray-indicator: oklch(54% 0.0167 277.7);
-                --gray-track: oklch(54% 0.0167 277.7);
-            }
-        }
-    }
-
-    .light {
+    :root {
         color-scheme: light;
         --danger: #d3003c;
         --danger-alt: #a3002f;
+        @include scales('light', '#ffffff');
     }
 
-    .dark {
-        color-scheme: dark;
-        --danger: #d02354;
-        --danger-alt: #fd316b;
+    @media (prefers-color-scheme: dark) {
+        :root {
+            color-scheme: dark;
+            --danger: #d02354;
+            --danger-alt: #fd316b;
+            @include scales('dark', '#111113');
+            // Step 9 is lighter in the dark theme, too light for the generated white text.
+            --primary-contrast: var(--gray-1);
+        }
     }
 }

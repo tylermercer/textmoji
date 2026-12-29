@@ -2,12 +2,26 @@
 
 @layer base {
 
-    :root {
-        --bottom-bar-height: 64px;
+    html {
+        accent-color: var(--primary-9);
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: none;
+        text-size-adjust: none;
     }
 
-    html {
-        scroll-behavior: smooth;
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    ::selection {
+        background-color: var(--primary-a5);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--primary-8);
+        outline-offset: 2px;
     }
 
     body {
@@ -24,12 +38,7 @@
         line-height: var(--lh-0);
         color: var(--primary-11);
         text-decoration-thickness: from-font;
-        text-underline-offset: 2px;
-        border-radius: 2px;
-
-        &:focus-visible {
-            outline: 2px solid var(--primary-8);
-        }
+        text-underline-offset: 0.2em;
 
         &:hover {
             color: var(--primary-12);
@@ -38,20 +47,23 @@
 
     h1,
     .h1 {
-        font-size: var(--step-4);
-        line-height: var(--lh-4);
+        font-size: var(--step-5);
+        line-height: var(--lh-5);
+        letter-spacing: -0.025em;
     }
 
     h2,
     .h2 {
         font-size: var(--step-3);
         line-height: var(--lh-3);
+        letter-spacing: -0.02em;
     }
 
     h3,
     .h3 {
         font-size: var(--step-2);
         line-height: var(--lh-2);
+        letter-spacing: -0.01em;
     }
 
     h1,
@@ -66,9 +78,11 @@
     .h4,
     .h5,
     .h6 {
-        color: var(--gray-12);
+        // Tinted with the accent's hue rather than pure black or white.
+        color: var(--primary-12);
         font-family: var(--font-heading);
-        font-weight: bold;
+        font-weight: 700;
+        text-wrap: balance;
         margin: 0;
 
         >a {
@@ -78,12 +92,16 @@
 
     ul,
     ol {
-        padding-left: 0;
+        padding-inline-start: 1.25em;
         margin: 0;
+    }
 
-        &>li {
-            list-style-type: none;
-        }
+    ul {
+        list-style-type: square;
+    }
+
+    li::marker {
+        color: var(--primary-9);
     }
 
     hr {
@@ -91,7 +109,7 @@
         height: 1px;
         max-height: 1px;
         border: none;
-        background-color: var(--gray-6);
+        background-color: var(--gray-a6);
     }
 
     small {
@@ -101,14 +119,14 @@
 
     p {
         margin: 0;
+        text-wrap: pretty;
     }
 
     blockquote {
         padding: var(--space-s);
         margin: 0;
         border-inline-start: 2px solid var(--primary-9);
-        background-color: var(--primary-3);
-        color: var(--primary-12);
+        background-color: var(--primary-2);
 
         &>p:first-child {
             margin-block-start: 0;
@@ -128,7 +146,6 @@
     }
 
     a[role=button] {
-        line-height: 1.15;
         display: inline-block;
         text-decoration: none;
     }
@@ -137,15 +154,17 @@
     a[role=button] {
         background-color: var(--button-color);
         color: var(--button-text-color);
-        border-radius: 4px;
-        border: none;
-        padding: var(--space-xs);
-        font-size: inherit;
+        border-radius: 0;
+        border: 1px solid transparent;
+        padding: var(--space-2xs) var(--space-s);
+        font: inherit;
+        font-weight: 600;
+        line-height: var(--lh-1);
         cursor: pointer;
         --button-color: var(--primary-9);
         --button-color-hov: var(--primary-10);
-        --button-text-color: var(--gray-contrast);
-        --button-text-color-hov: var(--gray-contrast);
+        --button-text-color: var(--primary-contrast);
+        --button-text-color-hov: var(--primary-contrast);
         --outline-color: var(--primary-8);
 
         &.btn-secondary {
@@ -217,17 +236,23 @@
     input:not(:is([type=button], [type=radio])),
     textarea,
     select {
-        background-color: inherit;
-        color: inherit;
+        background-color: var(--gray-1);
+        color: var(--gray-12);
+        font: inherit;
+        font-weight: 400;
         width: 100%;
-        border-radius: 4px;
-        border: 1px solid var(--gray-7);
+        border-radius: 0;
+        border: 1px solid var(--gray-a7);
         display: block;
-        padding: var(--space-2xs);
+        padding: var(--space-2xs) var(--space-xs);
 
-        &:focus {
-            outline: 2px solid var(--gray-8);
-            outline-offset: 1px;
+        &:focus-visible {
+            outline: 2px solid var(--primary-9);
+            outline-offset: -1px;
+        }
+
+        &:user-invalid {
+            border-color: var(--danger);
         }
     }
 
@@ -242,7 +267,7 @@
 
     label {
         display: block;
-        color: var(--gray-11);
+        font-weight: 600;
     }
 
     legend {
@@ -262,12 +287,33 @@
 
     dialog {
         color: var(--gray-12);
-        background-color: var(--gray-2);
+        background-color: var(--gray-1);
         padding: var(--space-s);
         max-width: min(90%, 60ch);
-        border: none;
-        border-radius: var(--space-xs);
+        border: 1px solid var(--gray-a6);
+        border-block-start: 2px solid var(--primary-9);
+        border-radius: 0;
         width: auto;
         transform: translateY(-5vh);
+    }
+
+    // Pages print cleanly: no backgrounds or controls, and dark text.
+    @media print {
+        body {
+            background: none;
+            color: #000;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #000;
+            break-after: avoid-page;
+        }
+
+        button,
+        a[role=button] {
+            display: none;
+        }
     }
 }
