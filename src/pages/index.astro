@@ -130,9 +130,9 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
       </div>
     </form>
 
-    <div class="preview">
+    <div class="preview u-card">
       <canvas id="textmojiCanvas" width="128" height="128"></canvas>
-      <a id="downloadLink" download style="display: none;">Download Textmoji</a>
+      <a id="downloadLink" role="button" download style="display: none;">Download Textmoji</a>
     </div>
   </main>
   <footer class="u-guttered">
@@ -150,23 +150,53 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
   :global(body) {
     --cp-body-bg: var(--gray-1);
     --cp-body-color: var(--gray-12);
-    --cp-border-color: var(--gray-7);
+    --cp-border-color: var(--gray-a7);
+    --cp-border-color-translucent: var(--gray-a6);
+    --cp-button-color: var(--gray-5);
     --cp-hover-color: var(--gray-8);
     --cp-tertiary-color: var(--gray-11);
-    --cp-border-radius-sm: 4px;
+    --cp-border-radius-sm: 0;
+    --cp-border-radius-lg: 0;
+    --cp-box-shadow: none;
+    --cp-box-shadow-sm: none;
     --cp-size: calc(1lh + 2.7 * var(--space-2xs));
   }
   :global(.color-picker) {
     width: 100%;
     color: var(--gray-12);
+    font-weight: 400;
   }
-  canvas {
-    border: 1px solid white;
+  :global(body .cp_dialog) {
+    font-family: var(--font-body);
+  }
+  :global(body .cp_button) {
+    border-radius: 0;
+  }
+  h1 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h1 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  details ul {
+    margin-block-start: var(--space-2xs);
+  }
+  footer p {
+    font-size: var(--step--1);
+    line-height: var(--lh--1);
+    color: var(--gray-11);
   }
   .preview {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: var(--space-s);
   }
 </style>
 
