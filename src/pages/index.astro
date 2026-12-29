@@ -72,76 +72,82 @@ const generateThemeHref = (theme: typeof themes[keyof typeof themes]) => {
 ---
 
 <Layout>
-  <main class="u-guttered l-column l-space-l">
+  <main class="u-guttered-lg l-column l-space-l">
     <h1><a href="/">Textmoji Generator</a></h1>
-    <form id="textmojiForm" class="l-column l-space-s">
-      <label>
-        Text
-        <input type="text" id="text" name="text" required value="Your text here" />
-      </label>
-      <label>
-        Font Family
-        <FontPicker name="fontFamily" id="fontPicker" />
-      </label>
-      <details>
-        <summary>Presets</summary>
-        <ul>
-          {
-            Object.entries(themes).map(([name, theme]) => (
-              <li>
-                <a data-preset="true" href={generateThemeHref(theme)}>
-                  {name}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </details>
-      <div class="colors l-switcher">
+    <div class="generator l-sidebar l-sidebar-r l-space-l">
+      <form id="textmojiForm" class="l-column l-space-s">
         <label>
-          Text Color
-          <input type="color" id="textColor" name="textColor" value="#56f0c2" />
+          Text
+          <input type="text" id="text" name="text" required value="Your text here" />
         </label>
+        <label>
+          Font Family
+          <FontPicker name="fontFamily" id="fontPicker" />
+        </label>
+        <details>
+          <summary>Presets</summary>
+          <ul>
+            {
+              Object.entries(themes).map(([name, theme]) => (
+                <li>
+                  <a data-preset="true" href={generateThemeHref(theme)}>
+                    {name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+        <div class="colors l-switcher">
+          <label>
+            Text Color
+            <input type="color" id="textColor" name="textColor" value="#56f0c2" />
+          </label>
 
-        <label>
-          Background Color
-          <input type="color" id="bgColor" name="bgColor" value="#0b5265" />
-        </label>
+          <label>
+            Background Color
+            <input type="color" id="bgColor" name="bgColor" value="#0b5265" />
+          </label>
+        </div>
+
+        <div class="borders l-switcher">
+          <label>
+            Border Style
+            <select id="borderStyle" name="borderStyle">
+              <option value="none">None</option>
+              <option value="topBottom">Top and Bottom</option>
+              <option value="all">All Sides</option>
+            </select>
+          </label>
+          <label>
+            Border Color
+            <input
+              type="color"
+              id="borderColor"
+              name="borderColor"
+              value="#56f0c2"
+            />
+          </label>
+        </div>
+      </form>
+
+      <div class="preview u-card">
+        <canvas id="textmojiCanvas" width="128" height="128"></canvas>
+        <a id="downloadLink" role="button" download style="display: none;">Download Textmoji</a>
       </div>
-
-      <div class="borders l-switcher">
-        <label>
-          Border Style
-          <select id="borderStyle" name="borderStyle">
-            <option value="none">None</option>
-            <option value="topBottom">Top and Bottom</option>
-            <option value="all">All Sides</option>
-          </select>
-        </label>
-        <label>
-          Border Color
-          <input
-            type="color"
-            id="borderColor"
-            name="borderColor"
-            value="#56f0c2"
-          />
-        </label>
-      </div>
-    </form>
-
-    <div class="preview u-card">
-      <canvas id="textmojiCanvas" width="128" height="128"></canvas>
-      <a id="downloadLink" role="button" download style="display: none;">Download Textmoji</a>
     </div>
   </main>
-  <footer class="u-guttered">
+  <footer class="u-guttered-lg">
     <p>Built by <a href="https://tylermercer.net">Tyler Mercer</a>. Source on <a href="https://github.com/tylermercer/textmoji">GitHub</a>.</p>
     <p>Got an idea for how this could be improved? <a href="https://github.com/tylermercer/textmoji/fork">Fork the repo and submit a PR!</a></p>
   </footer>
 </Layout>
 
 <style>
+  .generator {
+    --l-sidebar-width: 16rem;
+    align-items: start;
+  }
   .colors,
   .borders {
     --l-switcher-threshold: 10rem;
